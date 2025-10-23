@@ -8,6 +8,7 @@ import microfono from '../assets/microfono.png'
 import television from '../assets/television.png'
 import bocinas from '../assets/bocina.png'
 import { useState } from 'react'
+import { Routes, Route } from 'react-router'
 
 export default function catcar() {
 
@@ -26,43 +27,43 @@ export default function catcar() {
         const productosCopy = [...productos] //tener copia de productos
         const producto = productosCopy.find((p) => (p.id == id));
         if (producto.cantidad >= 1) {
-        //encontrar el elemento donde se dio click en agregar
+            //encontrar el elemento donde se dio click en agregar
 
-        //agrega elemento si el carrito esta vacio
-        if (productosCar.length < 1) {
-            const productosCarCopy = [...productosCar, { ...producto, cantidad: 1 }];
-            setProductosCar(productosCarCopy);
-            // le resta la cantidad del catalogo
-            productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p))
-            setProductos(productosCopy)
-            // le resta la cantidad del catalogo
-        }
-        //agrega elemento si el carrito esta vacio
-
-        //agregar eleento cuando el carrito no esta vacio
-        else {
-            const productoCar = productosCar.find((p) => (p.id == id))
-            const productosCarCopy = [...productosCar]
-            //agregar elemento cuando el carrito no esta vacio y ya se tiene un elemento similar (se aumenta cantidad)
-            if (productoCar) {
-                //resta la cantidad del catalogo
-                productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p));
-                setProductos(productosCopy);
-                //resta la cantidad del catalogo
-
-                //suma la cantidad del carrito
-                productosCarCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad + 1 : p));
-                setProductosCar(productosCarCopy);
-                //suma la cantidad del carrito
-            }
-            else {
-                productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p));
-                setProductos(productosCopy);
-
+            //agrega elemento si el carrito esta vacio
+            if (productosCar.length < 1) {
                 const productosCarCopy = [...productosCar, { ...producto, cantidad: 1 }];
                 setProductosCar(productosCarCopy);
+                // le resta la cantidad del catalogo
+                productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p))
+                setProductos(productosCopy)
+                // le resta la cantidad del catalogo
             }
-            //agregar elemento cuando el carrito no esta vacio y ya se tiene un elemento similar (se aumenta cantidad)
+            //agrega elemento si el carrito esta vacio
+
+            //agregar eleento cuando el carrito no esta vacio
+            else {
+                const productoCar = productosCar.find((p) => (p.id == id))
+                const productosCarCopy = [...productosCar]
+                //agregar elemento cuando el carrito no esta vacio y ya se tiene un elemento similar (se aumenta cantidad)
+                if (productoCar) {
+                    //resta la cantidad del catalogo
+                    productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p));
+                    setProductos(productosCopy);
+                    //resta la cantidad del catalogo
+
+                    //suma la cantidad del carrito
+                    productosCarCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad + 1 : p));
+                    setProductosCar(productosCarCopy);
+                    //suma la cantidad del carrito
+                }
+                else {
+                    productosCopy.map((p) => (p.id == id ? p.cantidad = p.cantidad - 1 : p));
+                    setProductos(productosCopy);
+
+                    const productosCarCopy = [...productosCar, { ...producto, cantidad: 1 }];
+                    setProductosCar(productosCarCopy);
+                }
+                //agregar elemento cuando el carrito no esta vacio y ya se tiene un elemento similar (se aumenta cantidad)
 
             }//agregar eleento cuando el carrito no esta vacio
         } //HACER QUE LA CANTIDAD NO BAJE DE CERO!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -71,7 +72,7 @@ export default function catcar() {
         const productosCarCopy = [...productosCar];
         const productosCopy = [...productos];
         const productoencarrito = productosCarCopy.find((p) => (p.id === id));
-        if (productoencarrito){
+        if (productoencarrito) {
             //actualiza la cantidad en el catalogo
             const productoencatalogo = productosCopy.find((p) => (p.id === id));
             if (productoencatalogo) {
@@ -79,14 +80,21 @@ export default function catcar() {
             }
             setProductosCar(productosCarCopy.filter((p) => (p.id != id)));
         }
-        
+
     }
 
     return (
         <div>
-                <Agregaritem setProductos={setProductos} productos={productos} />
+            {/* <Agregaritem setProductos={setProductos} productos={productos} />
             <Catalogo productos={productos} onClick={agregar}></Catalogo>
-            <Carrito productos={productosCar}onClick={eliminar}></Carrito>
+            <Carrito productos={productosCar} onClick={eliminar}></Carrito> */}
+
+            
+            <Routes>
+                <Route path='/agregar' element={<Agregaritem setProductos={setProductos} productos={productos} />}/>
+                <Route path='/' element={<Catalogo productos={productos} onClick={agregar}></Catalogo>}/>
+                <Route path='/carrito' element={<Agregaritem setProductos={setProductos} productos={productos} />}/>
+            </Routes>
         </div>
     )
 }

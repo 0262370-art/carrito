@@ -1,14 +1,18 @@
 import Navbar from "./components/navbar"
 import Catcar from "./components/catcar"
-import Catalogo from "./components/catalogo"
-import Carrito from "./components/carrito"
+import { BrowserRouter } from "react-router"
+import ProductosProvider from "./contex/producto"
 
 function App() {
 
   return ( //NO CODIGO EN APP
-    <> 
-      <Navbar></Navbar>
-     <Catcar></Catcar>
+    <>
+      <BrowserRouter>
+        <ProductosProvider>
+          <Navbar></Navbar>
+          <Catcar></Catcar>
+        </ProductosProvider>
+      </BrowserRouter>
     </>
   )
 }
